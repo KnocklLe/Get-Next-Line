@@ -3,43 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edolemai <edolemai@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aviscogl <aviscogl@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 15:30:50 by edolemai          #+#    #+#             */
-/*   Updated: 2026/11/24 15:17:10 by edolemai         ###   ########.fr       */
+/*   Updated: 2026/11/30 11:17:34 by aviscogl         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
-
-static char	*ft_strjoin(char const *s1, char const *s2)
-{
-	char	*finalstring;
-	size_t	i;
-	size_t	j;
-
-	i = 0;
-	j = 0;
-	if (!s2)
-		return (NULL);
-	if (!s1)
-		s1 = "";
-	finalstring = malloc(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2) + 1));
-	if (!finalstring)
-		return (NULL);
-	while (s1[i])
-	{
-		finalstring[i] = s1[i];
-		i++;
-	}
-	while (s2[j])
-	{
-		finalstring[i + j] = s2[j];
-		j++;
-	}
-	finalstring[i + j] = '\0';
-	return (finalstring);
-}
 
 char	*ft_free(char **stash)
 {
@@ -103,26 +74,38 @@ static char	*ft_checkline(char **stash, char *line)
 	return (line);
 }
 
-char	*get_next_line(int fd)
+static char	*ft_read_loop(int fd, char **stash, char *buffer)
 {
-	static char	*stash;
-	ssize_t		bytes_read;
-	char		buffer[BUFFER_SIZE + 1];
-	char		*new_stash;
+	ssize_t	bytes_read;
+	char	*new_stash;
 
-	if (fd < 0 || BUFFER_SIZE <= 0)
-		return (NULL);
-	while (!stash || !ft_strchr(stash, '\n'))
+	while (!*stash || !ft_strchr(*stash, '\n'))
 	{
 		bytes_read = read(fd, buffer, BUFFER_SIZE);
 		if (bytes_read <= 0)
-			return (ft_checkstash(bytes_read, &stash));
+			return (ft_checkstash(bytes_read, stash));
 		buffer[bytes_read] = '\0';
-		new_stash = ft_strjoin(stash, buffer);
+		new_stash = ft_strjoin(*stash, buffer);
 		if (!new_stash)
-			return (ft_free(&stash));
-		free(stash);
-		stash = new_stash;
+			return (ft_free(stash));
+		free(*stash);
+		*stash = new_stash;
 	}
-	return (ft_checkline(&stash, NULL));
+	return (ft_checkline(stash, NULL));
+}
+
+char	*get_next_line(int fd)
+{
+	static char	*stash;
+	char		*buffer;
+	char		*line;
+
+	if (fd < 0 || BUFFER_SIZE <= 0)
+		return (NULL);
+	buffer = malloc(sizeof(char) * (BUFFER_SIZE + 1));
+	if (!buffer)
+		return (NULL);
+	line = ft_read_loop(fd, &stash, buffer);
+	free(buffer);
+	return (line);
 }

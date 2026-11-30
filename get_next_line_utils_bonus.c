@@ -3,19 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils_bonus.c                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: edolemai <edolemai@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aviscogl <aviscogl@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 13:57:58 by edolemai          #+#    #+#             */
-/*   Updated: 2026/11/24 13:58:20 by edolemai         ###   ########.fr       */
+/*   Updated: 2026/11/30 11:07:02 by aviscogl         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line_bonus.h"
-
-void	ft_putchar(char c)
-{
-	write(1, &c, 1);
-}
 
 size_t	ft_strlen(const char *str)
 {
@@ -86,4 +81,33 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 		dest[i++] = s[start++];
 	dest[i] = '\0';
 	return (dest);
+}
+
+char	*ft_strjoin(char const *s1, char const *s2)
+{
+	char	*finalstring;
+	size_t	i;
+	size_t	j;
+
+	i = 0;
+	j = 0;
+	if (!s2)
+		return (NULL);
+	if (!s1)
+		s1 = "";
+	finalstring = malloc(sizeof(char) * (ft_strlen(s1) + ft_strlen(s2) + 1));
+	if (!finalstring)
+		return (NULL);
+	while (s1[i])
+	{
+		finalstring[i] = s1[i];
+		i++;
+	}
+	while (s2[j])
+	{
+		finalstring[i + j] = s2[j];
+		j++;
+	}
+	finalstring[i + j] = '\0';
+	return (finalstring);
 }
