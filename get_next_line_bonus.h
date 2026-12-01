@@ -6,7 +6,7 @@
 /*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 13:56:43 by edolemai          #+#    #+#             */
-/*   Updated: 2026/12/01 09:20:37 by edolemai         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 14:57:56 by edolemai         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@
 
 # include <fcntl.h>
 # include <stdlib.h>
+# include <unistd.h>
 
 char	*ft_strjoin(char const *s1, char const *s2);
 char	*get_next_line(int fd);
