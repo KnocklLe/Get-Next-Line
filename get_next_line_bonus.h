@@ -6,7 +6,7 @@
 /*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 13:56:43 by edolemai          #+#    #+#             */
-/*   Updated: 2026/12/01 08:45:56 by edolemai         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 09:20:37 by edolemai         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@
 # include <stdlib.h>
 
 char	*ft_strjoin(char const *s1, char const *s2);
-char	*get_next_line_bonus(int fd);
+char	*get_next_line(int fd);
 size_t	ft_strlen(const char *str);
 char	*ft_strchr(const char *s, int c);
 char	*ft_substr(char const *s, unsigned int start, size_t len);

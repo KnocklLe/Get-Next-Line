@@ -6,7 +6,7 @@
 /*   By: edolemai <edolemai@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 13:56:20 by edolemai          #+#    #+#             */
-/*   Updated: 2026/12/01 08:44:45 by edolemai         ###   ########lyon.fr   */
+/*   Updated: 2026/12/01 09:20:48 by edolemai         ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,7 @@ static char	*ft_read_loop(int fd, char **stash, char *buffer)
 	return (ft_checkline(stash, NULL));
 }
 
-char	*get_next_line_bonus(int fd)
+char	*get_next_line(int fd)
 {
 	static char	*stash[OPEN_MAX];
 	char		*buffer;
